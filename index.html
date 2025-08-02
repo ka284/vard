@@ -1,0 +1,2563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Excellence College - Shaping Future Leaders</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #1a237e;
+            --secondary-color: #3949ab;
+            --accent-color: #ff4081;
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+            --white: #ffffff;
+            --dark-mode-bg: #121212;
+            --dark-mode-text: #e0e0e0;
+            --dark-mode-card: #1e1e1e;
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            background-color: var(--light-bg);
+            transition: var(--transition);
+        }
+
+        body.dark-mode {
+            background-color: var(--dark-mode-bg);
+            color: var(--dark-mode-text);
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 10px;
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li {
+            margin-left: 1.5rem;
+        }
+
+        nav ul li a {
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 1rem;
+            transition: var(--transition);
+            padding: 0.5rem 0;
+            position: relative;
+        }
+
+        nav ul li a:hover {
+            color: var(--accent-color);
+        }
+
+        nav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-color);
+            transition: var(--transition);
+        }
+
+        nav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .active {
+            color: var(--accent-color) !important;
+        }
+
+        .active::after {
+            width: 100% !important;
+        }
+
+        /* Dark Mode Toggle */
+        .dark-mode-toggle {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            margin-left: 1rem;
+        }
+
+        /* News Ticker */
+        .news-ticker {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 0.5rem 0;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .news-ticker-content {
+            display: flex;
+            animation: ticker 30s linear infinite;
+            white-space: nowrap;
+        }
+
+        .news-ticker-item {
+            padding: 0 2rem;
+        }
+
+        @keyframes ticker {
+            0% { transform: translateX(100%); }
+            100% { transform: translateX(-100%); }
+        }
+
+        /* Page Content */
+        .page {
+            display: none;
+            padding: 2rem 0;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Home Page */
+        .hero {
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80') no-repeat center center/cover;
+            color: var(--white);
+            padding: 5rem 0;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 800px;
+            margin: 0 auto 2rem;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--accent-color);
+            color: var(--white);
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .btn:hover {
+            background-color: #e91e63;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Carousel */
+        .carousel {
+            position: relative;
+            max-width: 100%;
+            margin: 0 auto 2rem;
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 400px;
+            position: relative;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(0, 0, 0, 0.5);
+            color: var(--white);
+            border: none;
+            padding: 1rem;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: var(--transition);
+        }
+
+        .carousel-control:hover {
+            background: rgba(0, 0, 0, 0.8);
+        }
+
+        .carousel-control.prev {
+            left: 10px;
+        }
+
+        .carousel-control.next {
+            right: 10px;
+        }
+
+        /* Why Choose Us */
+        .highlights {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .highlight-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            padding: 2rem;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .highlight-card {
+            background-color: var(--dark-mode-card);
+        }
+
+        .highlight-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .highlight-card i {
+            font-size: 3rem;
+            color: var(--accent-color);
+            margin-bottom: 1rem;
+        }
+
+        .highlight-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--primary-color);
+        }
+
+        /* Testimonials */
+        .testimonials {
+            margin-bottom: 2rem;
+        }
+
+        .testimonials h2 {
+            text-align: center;
+            margin-bottom: 2rem;
+            color: var(--primary-color);
+        }
+
+        .testimonial-slider {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        .testimonial-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+
+        .testimonial {
+            min-width: 100%;
+            padding: 2rem;
+            background-color: var(--white);
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+        }
+
+        body.dark-mode .testimonial {
+            background-color: var(--dark-mode-card);
+        }
+
+        .testimonial img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-bottom: 1rem;
+            border: 3px solid var(--accent-color);
+        }
+
+        .testimonial h4 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .testimonial p {
+            font-style: italic;
+            margin-bottom: 1rem;
+        }
+
+        .testimonial .rating {
+            color: #ffc107;
+        }
+
+        /* About Page */
+        .about-section {
+            margin-bottom: 2rem;
+        }
+
+        .about-section h2 {
+            color: var(--primary-color);
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .about-section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .about-text {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .about-text {
+            background-color: var(--dark-mode-card);
+        }
+
+        .about-image {
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .about-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 2px;
+            height: 100%;
+            background-color: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+
+        .timeline-item:nth-child(odd) {
+            text-align: right;
+            padding-right: calc(50% + 30px);
+        }
+
+        .timeline-item:nth-child(even) {
+            text-align: left;
+            padding-left: calc(50% + 30px);
+        }
+
+        .timeline-content {
+            background-color: var(--white);
+            padding: 1.5rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+        }
+
+        body.dark-mode .timeline-content {
+            background-color: var(--dark-mode-card);
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content::before {
+            right: -40px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            left: -40px;
+        }
+
+        .timeline-date {
+            font-weight: 600;
+            color: var(--accent-color);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Courses Page */
+        .departments {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .department-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .department-card {
+            background-color: var(--dark-mode-card);
+        }
+
+        .department-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .department-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem;
+            text-align: center;
+        }
+
+        .department-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .department-body {
+            padding: 1.5rem;
+        }
+
+        .course {
+            margin-bottom: 1.5rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        body.dark-mode .course {
+            border-bottom-color: #444;
+        }
+
+        .course:last-child {
+            margin-bottom: 0;
+            padding-bottom: 0;
+            border-bottom: none;
+        }
+
+        .course h4 {
+            color: var(--secondary-color);
+            margin-bottom: 0.5rem;
+        }
+
+        .course-details {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .course-details span {
+            font-weight: 600;
+        }
+
+        .download-btn {
+            display: inline-block;
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            text-decoration: none;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+
+        .download-btn:hover {
+            background-color: var(--primary-color);
+        }
+
+        /* Admissions Page */
+        .admission-process {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .admission-process {
+            background-color: var(--dark-mode-card);
+        }
+
+        .process-steps {
+            counter-reset: step;
+        }
+
+        .process-step {
+            position: relative;
+            padding-left: 3rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .process-step::before {
+            counter-increment: step;
+            content: counter(step);
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 2rem;
+            height: 2rem;
+            background-color: var(--accent-color);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+        }
+
+        .important-dates {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .important-dates {
+            background-color: var(--dark-mode-card);
+        }
+
+        .date-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 1rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        body.dark-mode .date-item {
+            border-bottom-color: #444;
+        }
+
+        .date-item:last-child {
+            border-bottom: none;
+        }
+
+        .date {
+            font-weight: 600;
+            color: var(--accent-color);
+        }
+
+        /* Forms */
+        .form-container {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .form-container {
+            background-color: var(--dark-mode-card);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .form-control {
+            background-color: #333;
+            border-color: #555;
+            color: var(--dark-mode-text);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(26, 35, 126, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+        }
+
+        .error-message {
+            color: #f44336;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+            display: none;
+        }
+
+        .success-message {
+            background-color: #4caf50;
+            color: var(--white);
+            padding: 1rem;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        /* Faculty Page */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .faculty-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        body.dark-mode .faculty-card {
+            background-color: var(--dark-mode-card);
+        }
+
+        .faculty-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .faculty-image {
+            height: 250px;
+            overflow: hidden;
+        }
+
+        .faculty-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .faculty-card:hover .faculty-image img {
+            transform: scale(1.1);
+        }
+
+        .faculty-info {
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .faculty-info h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: var(--primary-color);
+        }
+
+        .faculty-info p {
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        body.dark-mode .faculty-info p {
+            color: #aaa;
+        }
+
+        .faculty-contact {
+            display: flex;
+            justify-content: center;
+            margin-top: 1rem;
+        }
+
+        .faculty-contact a {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin: 0 0.5rem;
+            transition: var(--transition);
+        }
+
+        .faculty-contact a:hover {
+            color: var(--accent-color);
+        }
+
+        /* Contact Page */
+        .contact-info {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .contact-card {
+            background-color: var(--white);
+            padding: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        body.dark-mode .contact-card {
+            background-color: var(--dark-mode-card);
+        }
+
+        .contact-card h3 {
+            color: var(--primary-color);
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .contact-item i {
+            font-size: 1.5rem;
+            color: var(--accent-color);
+            margin-right: 1rem;
+            width: 30px;
+            text-align: center;
+        }
+
+        .map-container {
+            height: 400px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        .map-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        /* Gallery Page */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        /* Lightbox */
+        .lightbox {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: none;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .lightbox.show {
+            display: flex;
+        }
+
+        .lightbox-content {
+            max-width: 90%;
+            max-height: 90%;
+        }
+
+        .lightbox-content img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            color: var(--white);
+            font-size: 2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .lightbox-close:hover {
+            color: var(--accent-color);
+        }
+
+        /* Event Calendar */
+        .calendar {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            margin-bottom: 2rem;
+        }
+
+        body.dark-mode .calendar {
+            background-color: var(--dark-mode-card);
+        }
+
+        .calendar-header {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .calendar-header h3 {
+            font-size: 1.5rem;
+        }
+
+        .calendar-nav {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .calendar-nav button {
+            background: none;
+            border: none;
+            color: var(--white);
+            font-size: 1.2rem;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .calendar-nav button:hover {
+            color: var(--accent-color);
+        }
+
+        .calendar-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .calendar-day-header {
+            padding: 1rem;
+            text-align: center;
+            font-weight: 600;
+            background-color: var(--secondary-color);
+            color: var(--white);
+        }
+
+        .calendar-day {
+            aspect-ratio: 1;
+            border: 1px solid #eee;
+            padding: 0.5rem;
+            position: relative;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        body.dark-mode .calendar-day {
+            border-color: #444;
+        }
+
+        .calendar-day:hover {
+            background-color: rgba(26, 35, 126, 0.1);
+        }
+
+        .calendar-day.other-month {
+            color: #aaa;
+        }
+
+        .calendar-day.today {
+            background-color: var(--accent-color);
+            color: var(--white);
+        }
+
+        .calendar-day.has-event::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 6px;
+            height: 6px;
+            background-color: var(--accent-color);
+            border-radius: 50%;
+        }
+
+        .event-list {
+            margin-top: 1rem;
+        }
+
+        .event-item {
+            padding: 0.5rem;
+            margin-bottom: 0.5rem;
+            background-color: rgba(26, 35, 126, 0.1);
+            border-radius: 5px;
+            font-size: 0.9rem;
+        }
+
+        body.dark-mode .event-item {
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--primary-color);
+            color: var(--white);
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-column h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            position: relative;
+            padding-bottom: 0.5rem;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--accent-color);
+        }
+
+        .footer-column p,
+        .footer-column li {
+            margin-bottom: 0.8rem;
+        }
+
+        .footer-column ul {
+            list-style: none;
+        }
+
+        .footer-column a {
+            color: var(--white);
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        .footer-column a:hover {
+            color: var(--accent-color);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .social-links a {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--accent-color);
+            transform: translateY(-5px);
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-info {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .header-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav ul {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            nav ul li {
+                margin: 0.5rem;
+            }
+
+            .hero h2 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-item {
+                padding-left: 50px;
+                padding-right: 0;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(odd) {
+                padding-left: 50px;
+                padding-right: 0;
+                text-align: left;
+            }
+
+            .timeline-item:nth-child(even) {
+                padding-left: 50px;
+                padding-right: 0;
+                text-align: left;
+            }
+
+            .timeline-content::before {
+                left: -30px;
+            }
+
+            .timeline-item:nth-child(odd) .timeline-content::before {
+                left: -30px;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content::before {
+                left: -30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .carousel-item {
+                height: 250px;
+            }
+
+            .departments {
+                grid-template-columns: 1fr;
+            }
+
+            .faculty-grid {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .gallery-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+
+            .calendar-day {
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="https://via.placeholder.com/50" alt="College Logo">
+                <h1>Excellence College</h1>
+            </div>
+            <nav>
+                <ul>
+                    <li><a href="#" class="nav-link active" data-page="home">Home</a></li>
+                    <li><a href="#" class="nav-link" data-page="about">About</a></li>
+                    <li><a href="#" class="nav-link" data-page="courses">Courses</a></li>
+                    <li><a href="#" class="nav-link" data-page="admissions">Admissions</a></li>
+                    <li><a href="#" class="nav-link" data-page="faculty">Faculty</a></li>
+                    <li><a href="#" class="nav-link" data-page="gallery">Gallery</a></li>
+                    <li><a href="#" class="nav-link" data-page="contact">Contact</a></li>
+                </ul>
+            </nav>
+            <button class="dark-mode-toggle" id="darkModeToggle">
+                <i class="fas fa-moon"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- News Ticker -->
+    <div class="news-ticker">
+        <div class="container">
+            <div class="news-ticker-content">
+                <div class="news-ticker-item">🎓 Admissions Open for 2023-2024 Academic Year</div>
+                <div class="news-ticker-item">🏆 Excellence College Ranked #1 in State</div>
+                <div class="news-ticker-item">📅 Annual Sports Meet on 15th August</div>
+                <div class="news-ticker-item">🎭 Cultural Festival Registration Open</div>
+                <div class="news-ticker-item">📢 New Courses Added for Fall Semester</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="container">
+        <!-- Home Page -->
+        <div id="home" class="page active">
+            <!-- Hero Section -->
+            <section class="hero">
+                <h2>Welcome to Excellence College</h2>
+                <p>Shaping future leaders through quality education, innovative research, and community engagement since 1985.</p>
+                <a href="#" class="btn" data-page="admissions">Apply Now</a>
+            </section>
+
+            <!-- Carousel -->
+            <section class="carousel">
+                <div class="carousel-inner">
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Campus">
+                        <div class="carousel-caption">
+                            <h3>State-of-the-Art Campus</h3>
+                            <p>Modern facilities designed for optimal learning experience</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Library">
+                        <div class="carousel-caption">
+                            <h3>World-Class Library</h3>
+                            <p>Access to thousands of books and digital resources</p>
+                        </div>
+                    </div>
+                    <div class="carousel-item">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Lecture">
+                        <div class="carousel-caption">
+                            <h3>Expert Faculty</h3>
+                            <p>Learn from industry experts and experienced professors</p>
+                        </div>
+                    </div>
+                </div>
+                <button class="carousel-control prev"><i class="fas fa-chevron-left"></i></button>
+                <button class="carousel-control next"><i class="fas fa-chevron-right"></i></button>
+            </section>
+
+            <!-- Why Choose Us -->
+            <section class="highlights">
+                <div class="highlight-card">
+                    <i class="fas fa-briefcase"></i>
+                    <h3>Excellent Placements</h3>
+                    <p>95% placement rate with top companies offering competitive packages</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h3>Expert Faculty</h3>
+                    <p>Highly qualified professors with industry experience and research background</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-university"></i>
+                    <h3>Modern Campus</h3>
+                    <p>State-of-the-art infrastructure with smart classrooms and labs</p>
+                </div>
+                <div class="highlight-card">
+                    <i class="fas fa-globe"></i>
+                    <h3>Global Exposure</h3>
+                    <p>International collaborations and exchange programs with top universities</p>
+                </div>
+            </section>
+
+            <!-- Testimonials -->
+            <section class="testimonials">
+                <h2>Student Testimonials</h2>
+                <div class="testimonial-slider">
+                    <div class="testimonial-container">
+                        <div class="testimonial">
+                            <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Student">
+                            <h4>Sarah Johnson</h4>
+                            <p>"Excellence College provided me with the perfect platform to launch my career. The faculty and placement cell were incredibly supportive."</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="testimonial">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Student">
+                            <h4>Michael Chen</h4>
+                            <p>"The research opportunities and industry connections I gained here helped me secure my dream job at a Fortune 500 company."</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                        <div class="testimonial">
+                            <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Student">
+                            <h4>Emily Rodriguez</h4>
+                            <p>"The campus life and extracurricular activities helped me develop leadership skills and lifelong friendships."</p>
+                            <div class="rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <button class="carousel-control prev"><i class="fas fa-chevron-left"></i></button>
+                    <button class="carousel-control next"><i class="fas fa-chevron-right"></i></button>
+                </div>
+            </section>
+
+            <!-- Event Calendar -->
+            <section class="calendar">
+                <div class="calendar-header">
+                    <h3 id="currentMonth">August 2023</h3>
+                    <div class="calendar-nav">
+                        <button id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                        <button id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+                    </div>
+                </div>
+                <div class="calendar-grid" id="calendarGrid">
+                    <!-- Calendar will be generated by JavaScript -->
+                </div>
+                <div class="event-list" id="eventList">
+                    <!-- Events will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+
+        <!-- About Page -->
+        <div id="about" class="page">
+            <section class="about-section">
+                <h2>Our History</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Excellence College was established in 1985 with a vision to provide quality education to students from all walks of life. Founded by Dr. Robert Williams, a renowned educationist, the college started with just 200 students and 5 faculty members.</p>
+                        <p>Over the years, we have grown into a premier institution with over 5000 students and 300 faculty members. Our commitment to academic excellence and holistic development has made us one of the most sought-after colleges in the region.</p>
+                        <p>Today, Excellence College offers a wide range of undergraduate, postgraduate, and doctoral programs across various disciplines. We take pride in our state-of-the-art infrastructure, research facilities, and industry collaborations.</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="College History">
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h2>Vision & Mission</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <h3>Our Vision</h3>
+                        <p>To be a globally recognized center of excellence in education, research, and innovation, nurturing responsible citizens who contribute to the advancement of society.</p>
+                        
+                        <h3>Our Mission</h3>
+                        <ul>
+                            <li>To provide quality education that fosters critical thinking, creativity, and ethical values</li>
+                            <li>To promote research and innovation that addresses real-world challenges</li>
+                            <li>To create an inclusive environment that celebrates diversity and encourages collaboration</li>
+                            <li>To develop industry partnerships that enhance learning and career opportunities</li>
+                            <li>To instill a sense of social responsibility and environmental consciousness</li>
+                        </ul>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1200&q=80" alt="Vision & Mission">
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h2>Principal's Message</h2>
+                <div class="about-content">
+                    <div class="about-text">
+                        <p>Dear Students, Parents, and Well-wishers,</p>
+                        <p>It is my privilege to welcome you to Excellence College, an institution dedicated to academic excellence and holistic development. Our college has been at the forefront of education for over three decades, shaping the lives of thousands of students who have gone on to make significant contributions in their respective fields.</p>
+                        <p>At Excellence College, we believe that education is not just about acquiring knowledge but also about developing character, values, and life skills. Our dedicated faculty members are committed to providing a nurturing environment that encourages intellectual curiosity, critical thinking, and innovation.</p>
+                        <p>We offer a wide range of programs designed to meet the evolving needs of the industry and society. Our state-of-the-art infrastructure, research facilities, and industry partnerships provide students with ample opportunities to explore, experiment, and excel.</p>
+                        <p>I invite you to join us on this journey of learning and discovery. Together, let us create a brighter future for ourselves and for the world.</p>
+                        <p>With best wishes,</p>
+                        <p><strong>Dr. Elizabeth Thompson</strong><br>Principal, Excellence College</p>
+                    </div>
+                    <div class="about-image">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Principal">
+                    </div>
+                </div>
+            </section>
+
+            <section class="about-section">
+                <h2>Timeline of Achievements</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">1985</div>
+                            <h3>College Establishment</h3>
+                            <p>Excellence College was founded with 200 students and 5 faculty members.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">1995</div>
+                            <h3>First Accreditation</h3>
+                            <p>Received 'A' grade from National Assessment and Accreditation Council (NAAC).</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2005</div>
+                            <h3>Research Center Recognition</h3>
+                            <p>Recognized as a Research Center by the University Grants Commission.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2015</div>
+                            <h3>Autonomous Status</h3>
+                            <p>Granted autonomous status by the University Grants Commission.</p>
+                        </div>
+                    </div>
+                    <div class="timeline-item">
+                        <div class="timeline-content">
+                            <div class="timeline-date">2020</div>
+                            <h3>Ranking #1</h3>
+                            <p>Ranked as the #1 college in the state by National Institutional Ranking Framework (NIRF).</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </div>
+
+        <!-- Courses Page -->
+        <div id="courses" class="page">
+            <h2>Our Departments & Courses</h2>
+            <div class="departments">
+                <div class="department-card">
+                    <div class="department-header">
+                        <h3>Engineering</h3>
+                    </div>
+                    <div class="department-body">
+                        <div class="course">
+                            <h4>B.Tech in Computer Science</h4>
+                            <div class="course-details">
+                                <span>Duration: 4 Years</span>
+                                <span>Eligibility: 10+2 with PCM</span>
+                            </div>
+                            <p>Comprehensive program covering programming, algorithms, data structures, and emerging technologies.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                        <div class="course">
+                            <h4>B.Tech in Electronics</h4>
+                            <div class="course-details">
+                                <span>Duration: 4 Years</span>
+                                <span>Eligibility: 10+2 with PCM</span>
+                            </div>
+                            <p>Focus on electronic systems, circuits, and communication technologies.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                        <div class="course">
+                            <h4>B.Tech in Mechanical</h4>
+                            <div class="course-details">
+                                <span>Duration: 4 Years</span>
+                                <span>Eligibility: 10+2 with PCM</span>
+                            </div>
+                            <p>Covers thermodynamics, mechanics, design, and manufacturing processes.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-header">
+                        <h3>Arts & Humanities</h3>
+                    </div>
+                    <div class="department-body">
+                        <div class="course">
+                            <h4>B.A. in English Literature</h4>
+                            <div class="course-details">
+                                <span>Duration: 3 Years</span>
+                                <span>Eligibility: 10+2 in any stream</span>
+                            </div>
+                            <p>Study of English literature from various periods and genres.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                        <div class="course">
+                            <h4>B.A. in History</h4>
+                            <div class="course-details">
+                                <span>Duration: 3 Years</span>
+                                <span>Eligibility: 10+2 in any stream</span>
+                            </div>
+                            <p>Exploration of historical events, civilizations, and cultural developments.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                        <div class="course">
+                            <h4>B.A. in Psychology</h4>
+                            <div class="course-details">
+                                <span>Duration: 3 Years</span>
+                                <span>Eligibility: 10+2 in any stream</span>
+                            </div>
+                            <p>Study of human behavior, mental processes, and psychological theories.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-header">
+                        <h3>Science</h3>
+                    </div>
+                    <div class="department-body">
+                        <div class="course">
+                            <h4>B.Sc. in Physics</h4>
+                            <div class="course-details">
+                                <span>Duration: 3 Years</span>
+                                <span>Eligibility: 10+2 with Science</span>
+                            </div>
+                            <p>Study of matter, energy, and the fundamental laws of nature.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                        <div class="course">
+                            <h4>B.Sc. in Chemistry</h4>
+                            <div class="course-details">
+                                <span>Duration: 3 Years</span>
+                                <span>Eligibility: 10+2 with Science</span>
+                            </div>
+                            <p>Exploration of chemical reactions, compounds, and molecular structures.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                        <div class="course">
+                            <h4>B.Sc. in Mathematics</h4>
+                            <div class="course-details">
+                                <span>Duration: 3 Years</span>
+                                <span>Eligibility: 10+2 with Science</span>
+                            </div>
+                            <p>Study of numbers, quantities, shapes, and mathematical structures.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="department-card">
+                    <div class="department-header">
+                        <h3>Commerce</h3>
+                    </div>
+                    <div class="department-body">
+                        <div class="course">
+                            <h4>B.Com</h4>
+                            <div class="course-details">
+                                <span>Duration: 3 Years</span>
+                                <span>Eligibility: 10+2 in Commerce</span>
+                            </div>
+                            <p>Comprehensive study of accounting, finance, economics, and business management.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                        <div class="course">
+                            <h4>B.Com (Hons)</h4>
+                            <div class="course-details">
+                                <span>Duration: 3 Years</span>
+                                <span>Eligibility: 10+2 in Commerce</span>
+                            </div>
+                            <p>Advanced study of specialized commerce subjects with research focus.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                        <div class="course">
+                            <h4>BBA</h4>
+                            <div class="course-details">
+                                <span>Duration: 3 Years</span>
+                                <span>Eligibility: 10+2 in any stream</span>
+                            </div>
+                            <p>Study of business administration, management principles, and entrepreneurship.</p>
+                            <a href="#" class="download-btn">Download Syllabus</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Admissions Page -->
+        <div id="admissions" class="page">
+            <h2>Admissions</h2>
+            
+            <section class="admission-process">
+                <h3>Admission Process</h3>
+                <div class="process-steps">
+                    <div class="process-step">
+                        <h4>Online Application</h4>
+                        <p>Fill out the online application form with accurate personal and academic details.</p>
+                    </div>
+                    <div class="process-step">
+                        <h4>Document Submission</h4>
+                        <p>Upload required documents including mark sheets, certificates, and identification proof.</p>
+                    </div>
+                    <div class="process-step">
+                        <h4>Application Fee Payment</h4>
+                        <p>Pay the non-refundable application fee through our secure online payment gateway.</p>
+                    </div>
+                    <div class="process-step">
+                        <h4>Entrance Examination</h4>
+                        <p>Appear for the college entrance examination (if applicable to your chosen course).</p>
+                    </div>
+                    <div class="process-step">
+                        <h4>Personal Interview</h4>
+                        <p>Attend a personal interview with the faculty panel to assess your suitability.</p>
+                    </div>
+                    <div class="process-step">
+                        <h4>Merit List & Admission</h4>
+                        <p>Check the merit list and complete the admission formalities if selected.</p>
+                    </div>
+                </div>
+            </section>
+
+            <section class="important-dates">
+                <h3>Important Dates</h3>
+                <div class="date-item">
+                    <span class="date">June 15, 2023</span>
+                    <span>Application Process Begins</span>
+                </div>
+                <div class="date-item">
+                    <span class="date">July 10, 2023</span>
+                    <span>Last Date for Application Submission</span>
+                </div>
+                <div class="date-item">
+                    <span class="date">July 20, 2023</span>
+                    <span>Entrance Examination</span>
+                </div>
+                <div class="date-item">
+                    <span class="date">July 30, 2023</span>
+                    <span>Declaration of Merit List</span>
+                </div>
+                <div class="date-item">
+                    <span class="date">August 5-15, 2023</span>
+                    <span>Admission & Fee Payment</span>
+                </div>
+                <div class="date-item">
+                    <span class="date">August 20, 2023</span>
+                    <span>Commencement of Classes</span>
+                </div>
+            </section>
+
+            <section class="form-container">
+                <h3>Online Application Form</h3>
+                <div class="success-message" id="applicationSuccess">
+                    Your application has been submitted successfully! We will contact you soon.
+                </div>
+                <form id="applicationForm">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="firstName">First Name</label>
+                            <input type="text" id="firstName" class="form-control" required>
+                            <div class="error-message">Please enter your first name</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="lastName">Last Name</label>
+                            <input type="text" id="lastName" class="form-control" required>
+                            <div class="error-message">Please enter your last name</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" required>
+                        <div class="error-message">Please enter a valid email address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" required>
+                        <div class="error-message">Please enter a valid phone number</div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="course">Course Applied For</label>
+                            <select id="course" class="form-control" required>
+                                <option value="">Select a course</option>
+                                <option value="btech-cs">B.Tech in Computer Science</option>
+                                <option value="btech-ece">B.Tech in Electronics</option>
+                                <option value="btech-mech">B.Tech in Mechanical</option>
+                                <option value="ba-english">B.A. in English Literature</option>
+                                <option value="ba-history">B.A. in History</option>
+                                <option value="ba-psychology">B.A. in Psychology</option>
+                                <option value="bsc-physics">B.Sc. in Physics</option>
+                                <option value="bsc-chemistry">B.Sc. in Chemistry</option>
+                                <option value="bsc-maths">B.Sc. in Mathematics</option>
+                                <option value="bcom">B.Com</option>
+                                <option value="bcom-hons">B.Com (Hons)</option>
+                                <option value="bba">BBA</option>
+                            </select>
+                            <div class="error-message">Please select a course</div>
+                        </div>
+                        <div class="form-group">
+                            <label for="category">Category</label>
+                            <select id="category" class="form-control" required>
+                                <option value="">Select category</option>
+                                <option value="general">General</option>
+                                <option value="obc">OBC</option>
+                                <option value="sc">SC</option>
+                                <option value="st">ST</option>
+                                <option value="ews">EWS</option>
+                            </select>
+                            <div class="error-message">Please select your category</div>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="address">Address</label>
+                        <textarea id="address" class="form-control" rows="3" required></textarea>
+                        <div class="error-message">Please enter your address</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="marks">10+2 Percentage</label>
+                        <input type="number" id="marks" class="form-control" min="0" max="100" step="0.1" required>
+                        <div class="error-message">Please enter your 10+2 percentage</div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="declaration" required>
+                            I hereby declare that the information provided is true to the best of my knowledge.
+                        </label>
+                        <div class="error-message">Please accept the declaration</div>
+                    </div>
+                    
+                    <button type="submit" class="btn">Submit Application</button>
+                </form>
+            </section>
+        </div>
+
+        <!-- Faculty Page -->
+        <div id="faculty" class="page">
+            <h2>Our Faculty</h2>
+            <div class="faculty-grid">
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Dr. James Wilson">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. James Wilson</h3>
+                        <p>Professor & Head, Computer Science</p>
+                        <p>Ph.D. in Artificial Intelligence</p>
+                        <div class="faculty-contact">
+                            <a href="mailto:james.wilson@excellence.edu"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://randomuser.me/api/portraits/women/44.jpg" alt="Dr. Sarah Johnson">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Sarah Johnson</h3>
+                        <p>Professor, Electronics Engineering</p>
+                        <p>Ph.D. in Signal Processing</p>
+                        <div class="faculty-contact">
+                            <a href="mailto:sarah.johnson@excellence.edu"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://randomuser.me/api/portraits/men/67.jpg" alt="Dr. Michael Chen">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Michael Chen</h3>
+                        <p>Associate Professor, Mechanical Engineering</p>
+                        <p>Ph.D. in Robotics</p>
+                        <div class="faculty-contact">
+                            <a href="mailto:michael.chen@excellence.edu"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://randomuser.me/api/portraits/women/68.jpg" alt="Dr. Emily Rodriguez">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Emily Rodriguez</h3>
+                        <p>Professor, English Literature</p>
+                        <p>Ph.D. in Postcolonial Literature</p>
+                        <div class="faculty-contact">
+                            <a href="mailto:emily.rodriguez@excellence.edu"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://randomuser.me/api/portraits/men/75.jpg" alt="Dr. Robert Davis">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Robert Davis</h3>
+                        <p>Associate Professor, Physics</p>
+                        <p>Ph.D. in Quantum Mechanics</p>
+                        <div class="faculty-contact">
+                            <a href="mailto:robert.davis@excellence.edu"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://randomuser.me/api/portraits/women/50.jpg" alt="Dr. Lisa Thompson">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Lisa Thompson</h3>
+                        <p>Professor, Chemistry</p>
+                        <p>Ph.D. in Organic Chemistry</p>
+                        <div class="faculty-contact">
+                            <a href="mailto:lisa.thompson@excellence.edu"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://randomuser.me/api/portraits/men/29.jpg" alt="Dr. David Wilson">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. David Wilson</h3>
+                        <p>Associate Professor, Commerce</p>
+                        <p>Ph.D. in Finance</p>
+                        <div class="faculty-contact">
+                            <a href="mailto:david.wilson@excellence.edu"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="faculty-card">
+                    <div class="faculty-image">
+                        <img src="https://randomuser.me/api/portraits/women/26.jpg" alt="Dr. Jennifer Brown">
+                    </div>
+                    <div class="faculty-info">
+                        <h3>Dr. Jennifer Brown</h3>
+                        <p>Professor, Psychology</p>
+                        <p>Ph.D. in Clinical Psychology</p>
+                        <div class="faculty-contact">
+                            <a href="mailto:jennifer.brown@excellence.edu"><i class="fas fa-envelope"></i></a>
+                            <a href="#"><i class="fab fa-linkedin"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Gallery Page -->
+        <div id="gallery" class="page">
+            <h2>College Gallery</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Campus">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1524178232363-1fb2b075b655?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Library">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Lecture">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Laboratory">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1498243691581-b145c3f54a5a?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Sports">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Hostel">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1525921429624-479b6a26d84d?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Cafeteria">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1531685250784-7569952594d4?ixlib=rb-4.0.3&auto=format&fit=crop&w=500&q=80" alt="Auditorium">
+                    <div class="gallery-overlay">
+                        <i class="fas fa-search-plus"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Contact Page -->
+        <div id="contact" class="page">
+            <h2>Contact Us</h2>
+            
+            <div class="contact-info">
+                <div class="contact-card">
+                    <h3>Get in Touch</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <p>Excellence College</p>
+                            <p>123 Education Street, Knowledge City</p>
+                            <p>State - 123456, Country</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <div>
+                            <p>+1 (123) 456-7890</p>
+                            <p>+1 (123) 456-7891</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <div>
+                            <p>info@excellence.edu</p>
+                            <p>admissions@excellence.edu</p>
+                        </div>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-clock"></i>
+                        <div>
+                            <p>Monday - Friday: 9:00 AM - 5:00 PM</p>
+                            <p>Saturday: 9:00 AM - 1:00 PM</p>
+                            <p>Sunday: Closed</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="contact-card">
+                    <h3>Send a Message</h3>
+                    <div class="success-message" id="contactSuccess">
+                        Your message has been sent successfully! We will get back to you soon.
+                    </div>
+                    <form id="contactForm">
+                        <div class="form-group">
+                            <label for="contactName">Your Name</label>
+                            <input type="text" id="contactName" class="form-control" required>
+                            <div class="error-message">Please enter your name</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactEmail">Email Address</label>
+                            <input type="email" id="contactEmail" class="form-control" required>
+                            <div class="error-message">Please enter a valid email address</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactSubject">Subject</label>
+                            <input type="text" id="contactSubject" class="form-control" required>
+                            <div class="error-message">Please enter a subject</div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="contactMessage">Message</label>
+                            <textarea id="contactMessage" class="form-control" rows="5" required></textarea>
+                            <div class="error-message">Please enter your message</div>
+                        </div>
+                        
+                        <button type="submit" class="btn">Send Message</button>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="map-container">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d387190.2799160891!2d-74.25987368715491!3d40.697670063539654!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDDCsDQxJzUxLjYiTiA3NMKwMTUnMzUuNCJX!5e0!3m2!1sen!2sus!4v1629789456789!5m2!1sen!2sus" allowfullscreen="" loading="lazy"></iframe>
+            </div>
+        </div>
+    </main>
+
+    <!-- Lightbox -->
+    <div class="lightbox" id="lightbox">
+        <span class="lightbox-close" id="lightboxClose">&times;</span>
+        <div class="lightbox-content">
+            <img src="" alt="Gallery Image">
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About Excellence College</h3>
+                    <p>Excellence College is a premier institution dedicated to providing quality education and fostering holistic development of students since 1985.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#" data-page="home">Home</a></li>
+                        <li><a href="#" data-page="about">About Us</a></li>
+                        <li><a href="#" data-page="courses">Courses</a></li>
+                        <li><a href="#" data-page="admissions">Admissions</a></li>
+                        <li><a href="#" data-page="faculty">Faculty</a></li>
+                        <li><a href="#" data-page="gallery">Gallery</a></li>
+                        <li><a href="#" data-page="contact">Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Our Courses</h3>
+                    <ul>
+                        <li><a href="#">Engineering</a></li>
+                        <li><a href="#">Arts & Humanities</a></li>
+                        <li><a href="#">Science</a></li>
+                        <li><a href="#">Commerce</a></li>
+                        <li><a href="#">Management</a></li>
+                        <li><a href="#">Computer Applications</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="contact-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <p>123 Education Street, Knowledge City, State - 123456</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-phone"></i>
+                        <p>+1 (123) 456-7890</p>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fas fa-envelope"></i>
+                        <p>info@excellence.edu</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; 2023 Excellence College. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // DOM Elements
+        const navLinks = document.querySelectorAll('.nav-link');
+        const pages = document.querySelectorAll('.page');
+        const darkModeToggle = document.getElementById('darkModeToggle');
+        const applicationForm = document.getElementById('applicationForm');
+        const contactForm = document.getElementById('contactForm');
+        const carouselControls = document.querySelectorAll('.carousel-control');
+        const testimonialControls = document.querySelectorAll('.testimonial-slider .carousel-control');
+        const galleryItems = document.querySelectorAll('.gallery-item');
+        const lightbox = document.getElementById('lightbox');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lightboxImg = lightbox.querySelector('img');
+        
+        // Calendar Elements
+        const currentMonthElement = document.getElementById('currentMonth');
+        const calendarGrid = document.getElementById('calendarGrid');
+        const eventList = document.getElementById('eventList');
+        const prevMonthBtn = document.getElementById('prevMonth');
+        const nextMonthBtn = document.getElementById('nextMonth');
+        
+        // State
+        let currentMonth = new Date().getMonth();
+        let currentYear = new Date().getFullYear();
+        let carouselIndex = 0;
+        let testimonialIndex = 0;
+        
+        // Sample Events
+        const events = {
+            '2023-8-5': 'Orientation Program',
+            '2023-8-15': 'Independence Day Celebration',
+            '2023-8-20': 'Guest Lecture on AI',
+            '2023-8-25': 'Workshop on Resume Building',
+            '2023-9-5': 'Teachers Day',
+            '2023-9-10': 'Sports Meet',
+            '2023-9-15': 'Cultural Festival',
+            '2023-9-20': 'Tech Symposium'
+        };
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            renderCalendar();
+            setupEventListeners();
+            checkDarkMode();
+        });
+        
+        // Setup Event Listeners
+        function setupEventListeners() {
+            // Navigation
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const pageId = this.getAttribute('data-page');
+                    showPage(pageId);
+                    
+                    // Update active nav link
+                    navLinks.forEach(l => l.classList.remove('active'));
+                    this.classList.add('active');
+                });
+            });
+            
+            // Dark Mode Toggle
+            darkModeToggle.addEventListener('click', toggleDarkMode);
+            
+            // Forms
+            applicationForm.addEventListener('submit', handleApplicationSubmit);
+            contactForm.addEventListener('submit', handleContactSubmit);
+            
+            // Carousel
+            carouselControls.forEach(control => {
+                control.addEventListener('click', function() {
+                    if (this.classList.contains('prev')) {
+                        carouselIndex = (carouselIndex - 1 + 3) % 3;
+                    } else {
+                        carouselIndex = (carouselIndex + 1) % 3;
+                    }
+                    updateCarousel();
+                });
+            });
+            
+            // Testimonial Slider
+            testimonialControls.forEach(control => {
+                control.addEventListener('click', function() {
+                    const container = document.querySelector('.testimonial-container');
+                    if (this.classList.contains('prev')) {
+                        testimonialIndex = (testimonialIndex - 1 + 3) % 3;
+                    } else {
+                        testimonialIndex = (testimonialIndex + 1) % 3;
+                    }
+                    container.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+                });
+            });
+            
+            // Gallery Lightbox
+            galleryItems.forEach(item => {
+                item.addEventListener('click', function() {
+                    const imgSrc = this.querySelector('img').src;
+                    lightboxImg.src = imgSrc;
+                    lightbox.classList.add('show');
+                });
+            });
+            
+            lightboxClose.addEventListener('click', function() {
+                lightbox.classList.remove('show');
+            });
+            
+            lightbox.addEventListener('click', function(e) {
+                if (e.target === lightbox) {
+                    lightbox.classList.remove('show');
+                }
+            });
+            
+            // Calendar Navigation
+            prevMonthBtn.addEventListener('click', function() {
+                currentMonth--;
+                if (currentMonth < 0) {
+                    currentMonth = 11;
+                    currentYear--;
+                }
+                renderCalendar();
+            });
+            
+            nextMonthBtn.addEventListener('click', function() {
+                currentMonth++;
+                if (currentMonth > 11) {
+                    currentMonth = 0;
+                    currentYear++;
+                }
+                renderCalendar();
+            });
+            
+            // Auto-rotate carousel
+            setInterval(() => {
+                carouselIndex = (carouselIndex + 1) % 3;
+                updateCarousel();
+            }, 5000);
+            
+            // Auto-rotate testimonials
+            setInterval(() => {
+                testimonialIndex = (testimonialIndex + 1) % 3;
+                const container = document.querySelector('.testimonial-container');
+                container.style.transform = `translateX(-${testimonialIndex * 100}%)`;
+            }, 7000);
+        }
+        
+        // Page Navigation
+        function showPage(pageId) {
+            pages.forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const selectedPage = document.getElementById(pageId);
+            if (selectedPage) {
+                selectedPage.classList.add('active');
+                window.scrollTo(0, 0);
+            }
+        }
+        
+        // Dark Mode
+        function toggleDarkMode() {
+            document.body.classList.toggle('dark-mode');
+            const isDarkMode = document.body.classList.contains('dark-mode');
+            localStorage.setItem('darkMode', isDarkMode);
+            
+            // Update icon
+            const icon = darkModeToggle.querySelector('i');
+            if (isDarkMode) {
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            } else {
+                icon.classList.remove('fa-sun');
+                icon.classList.add('fa-moon');
+            }
+        }
+        
+        function checkDarkMode() {
+            const isDarkMode = localStorage.getItem('darkMode') === 'true';
+            if (isDarkMode) {
+                document.body.classList.add('dark-mode');
+                const icon = darkModeToggle.querySelector('i');
+                icon.classList.remove('fa-moon');
+                icon.classList.add('fa-sun');
+            }
+        }
+        
+        // Form Validation and Submission
+        function handleApplicationSubmit(e) {
+            e.preventDefault();
+            
+            // Reset error messages
+            const errorMessages = applicationForm.querySelectorAll('.error-message');
+            errorMessages.forEach(msg => msg.style.display = 'none');
+            
+            // Validate form
+            let isValid = true;
+            const requiredFields = applicationForm.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    const errorMsg = field.parentNode.querySelector('.error-message');
+                    if (errorMsg) {
+                        errorMsg.style.display = 'block';
+                    }
+                    isValid = false;
+                }
+            });
+            
+            // Email validation
+            const emailField = document.getElementById('email');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailField.value && !emailRegex.test(emailField.value)) {
+                const errorMsg = emailField.parentNode.querySelector('.error-message');
+                if (errorMsg) {
+                    errorMsg.style.display = 'block';
+                }
+                isValid = false;
+            }
+            
+            // Phone validation
+            const phoneField = document.getElementById('phone');
+            const phoneRegex = /^\d{10}$/;
+            if (phoneField.value && !phoneRegex.test(phoneField.value)) {
+                const errorMsg = phoneField.parentNode.querySelector('.error-message');
+                if (errorMsg) {
+                    errorMsg.style.display = 'block';
+                }
+                isValid = false;
+            }
+            
+            // Marks validation
+            const marksField = document.getElementById('marks');
+            if (marksField.value && (marksField.value < 0 || marksField.value > 100)) {
+                const errorMsg = marksField.parentNode.querySelector('.error-message');
+                if (errorMsg) {
+                    errorMsg.textContent = 'Please enter a valid percentage (0-100)';
+                    errorMsg.style.display = 'block';
+                }
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Simulate form submission
+                const successMessage = document.getElementById('applicationSuccess');
+                successMessage.style.display = 'block';
+                applicationForm.reset();
+                
+                // Store in localStorage (simulation)
+                const formData = new FormData(applicationForm);
+                const applicationData = {};
+                for (let [key, value] of formData.entries()) {
+                    applicationData[key] = value;
+                }
+                applicationData.timestamp = new Date().toISOString();
+                
+                let applications = JSON.parse(localStorage.getItem('applications') || '[]');
+                applications.push(applicationData);
+                localStorage.setItem('applications', JSON.stringify(applications));
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        function handleContactSubmit(e) {
+            e.preventDefault();
+            
+            // Reset error messages
+            const errorMessages = contactForm.querySelectorAll('.error-message');
+            errorMessages.forEach(msg => msg.style.display = 'none');
+            
+            // Validate form
+            let isValid = true;
+            const requiredFields = contactForm.querySelectorAll('[required]');
+            
+            requiredFields.forEach(field => {
+                if (!field.value.trim()) {
+                    const errorMsg = field.parentNode.querySelector('.error-message');
+                    if (errorMsg) {
+                        errorMsg.style.display = 'block';
+                    }
+                    isValid = false;
+                }
+            });
+            
+            // Email validation
+            const emailField = document.getElementById('contactEmail');
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (emailField.value && !emailRegex.test(emailField.value)) {
+                const errorMsg = emailField.parentNode.querySelector('.error-message');
+                if (errorMsg) {
+                    errorMsg.style.display = 'block';
+                }
+                isValid = false;
+            }
+            
+            if (isValid) {
+                // Simulate form submission
+                const successMessage = document.getElementById('contactSuccess');
+                successMessage.style.display = 'block';
+                contactForm.reset();
+                
+                // Store in localStorage (simulation)
+                const formData = new FormData(contactForm);
+                const contactData = {};
+                for (let [key, value] of formData.entries()) {
+                    contactData[key] = value;
+                }
+                contactData.timestamp = new Date().toISOString();
+                
+                let contacts = JSON.parse(localStorage.getItem('contacts') || '[]');
+                contacts.push(contactData);
+                localStorage.setItem('contacts', JSON.stringify(contacts));
+                
+                // Hide success message after 5 seconds
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                }, 5000);
+            }
+        }
+        
+        // Carousel
+        function updateCarousel() {
+            const carouselInner = document.querySelector('.carousel-inner');
+            carouselInner.style.transform = `translateX(-${carouselIndex * 100}%)`;
+        }
+        
+        // Calendar
+        function renderCalendar() {
+            const monthNames = [
+                'January', 'February', 'March', 'April', 'May', 'June',
+                'July', 'August', 'September', 'October', 'November', 'December'
+            ];
+            
+            const dayNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+            
+            // Update month and year display
+            currentMonthElement.textContent = `${monthNames[currentMonth]} ${currentYear}`;
+            
+            // Clear calendar
+            calendarGrid.innerHTML = '';
+            
+            // Add day headers
+            dayNames.forEach(day => {
+                const dayHeader = document.createElement('div');
+                dayHeader.classList.add('calendar-day-header');
+                dayHeader.textContent = day;
+                calendarGrid.appendChild(dayHeader);
+            });
+            
+            // Get first day of month and number of days
+            const firstDay = new Date(currentYear, currentMonth, 1).getDay();
+            const daysInMonth = new Date(currentYear, currentMonth + 1, 0).getDate();
+            
+            // Get days from previous month
+            const daysInPrevMonth = new Date(currentYear, currentMonth, 0).getDate();
+            
+            // Add empty cells for days before the first day of the month
+            for (let i = firstDay - 1; i >= 0; i--) {
+                const dayElement = document.createElement('div');
+                dayElement.classList.add('calendar-day', 'other-month');
+                dayElement.textContent = daysInPrevMonth - i;
+                calendarGrid.appendChild(dayElement);
+            }
+            
+            // Add days of the month
+            const today = new Date();
+            const isCurrentMonth = today.getMonth() === currentMonth && today.getFullYear() === currentYear;
+            
+            for (let day = 1; day <= daysInMonth; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.classList.add('calendar-day');
+                dayElement.textContent = day;
+                
+                // Check if it's today
+                if (isCurrentMonth && day === today.getDate()) {
+                    dayElement.classList.add('today');
+                }
+                
+                // Check if there's an event on this day
+                const dateKey = `${currentYear}-${currentMonth + 1}-${day}`;
+                if (events[dateKey]) {
+                    dayElement.classList.add('has-event');
+                    dayElement.title = events[dateKey];
+                }
+                
+                calendarGrid.appendChild(dayElement);
+            }
+            
+            // Add empty cells for days after the last day of the month
+            const totalCells = calendarGrid.children.length;
+            const remainingCells = 42 - totalCells; // 6 rows x 7 days = 42 cells
+            
+            for (let day = 1; day <= remainingCells; day++) {
+                const dayElement = document.createElement('div');
+                dayElement.classList.add('calendar-day', 'other-month');
+                dayElement.textContent = day;
+                calendarGrid.appendChild(dayElement);
+            }
+            
+            // Update event list
+            updateEventList();
+        }
+        
+        function updateEventList() {
+            eventList.innerHTML = '<h4>Upcoming Events:</h4>';
+            
+            const monthEvents = [];
+            
+            // Collect events for the current month
+            for (const [dateKey, eventName] of Object.entries(events)) {
+                const [year, month] = dateKey.split('-').map(Number);
+                if (year === currentYear && month === currentMonth + 1) {
+                    const day = parseInt(dateKey.split('-')[2]);
+                    monthEvents.push({ day, eventName });
+                }
+            }
+            
+            // Sort events by day
+            monthEvents.sort((a, b) => a.day - b.day);
+            
+            // Add events to the list
+            if (monthEvents.length > 0) {
+                monthEvents.forEach(event => {
+                    const eventItem = document.createElement('div');
+                    eventItem.classList.add('event-item');
+                    eventItem.textContent = `${event.day} ${currentMonthElement.textContent.split(' ')[0]}: ${event.eventName}`;
+                    eventList.appendChild(eventItem);
+                });
+            } else {
+                const noEvents = document.createElement('div');
+                noEvents.classList.add('event-item');
+                noEvents.textContent = 'No events scheduled for this month.';
+                eventList.appendChild(noEvents);
+            }
+        }
+    </script>
+</body>
+</html>
